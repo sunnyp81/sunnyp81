@@ -1,0 +1,11 @@
+{
+  "tool": "list_page_redirects",
+  "site": "https://carelinelive.com/",
+  "args": {},
+  "data": {
+    "count": 0,
+    "limit": 1000,
+    "property": "https://carelinelive.com/",
+    "redirects": []
+  }
+}
