@@ -1,0 +1,11 @@
+{
+  "tool": "list_page_redirects",
+  "site": "https://www.mugscafe.org/",
+  "args": {},
+  "data": {
+    "count": 0,
+    "limit": 1000,
+    "property": "https://www.mugscafe.org/",
+    "redirects": []
+  }
+}
