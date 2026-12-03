@@ -2,7 +2,7 @@ name: hermes
 
 on:
   schedule:
-    # 04:30 UTC daily. Sequential run: SEO Gets -> GSC -> GA4 -> Bing.
+    # 04:30 UTC daily. Sequential run: SEO Gets -> GSC -> GA4 -> Bing -> Knowledge Graph.
     - cron: '30 4 * * *'
   push:
     # Touch hermes/.trigger to fire a run from environments that can
@@ -21,6 +21,7 @@ on:
           - gsc
           - ga4
           - bing
+          - kg
       days:
         description: 'How many days of history to pull (SEO Gets, GSC, GA4)'
         default: '28'
@@ -47,6 +48,7 @@ jobs:
       HAS_GSC: ${{ secrets.GSC_REFRESH_TOKEN_2012INFINITE != '' || secrets.GSC_REFRESH_TOKEN_SUNNYPAT81 != '' }}
       HAS_GA4: ${{ secrets.GA4_REFRESH_TOKEN_2012INFINITE != '' || secrets.GA4_REFRESH_TOKEN_SUNNYPAT81 != '' }}
       HAS_BING: ${{ secrets.BING_API_KEY != '' }}
+      HAS_KG: ${{ secrets.KG_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -115,6 +117,15 @@ jobs:
         working-directory: hermes
         run: python pullers/bing_pull.py
 
+      - name: Pull Knowledge Graph (entity watchlist)
+        id: pull_kg
+        if: steps.inputs.outputs.puller == 'kg' || (steps.inputs.outputs.puller == 'all' && env.HAS_KG == 'true')
+        continue-on-error: true
+        env:
+          KG_API_KEY: ${{ secrets.KG_API_KEY }}
+        working-directory: hermes
+        run: python pullers/kg_pull.py
+
       - name: Commit snapshots
         if: always()
         run: |
@@ -136,7 +147,7 @@ jobs:
             git checkout --orphan hermes-snapshots
             git rm -rf --cached . >/dev/null 2>&1 || true
             echo "# hermes-snapshots" > README.md
-            echo "Daily SEO Gets + GSC + GA4 + Bing snapshots from .github/workflows/hermes.yml." >> README.md
+            echo "Daily SEO Gets + GSC + GA4 + Bing + Knowledge Graph snapshots from .github/workflows/hermes.yml." >> README.md
           fi
           mkdir -p hermes/data
           cp -a /tmp/hermes-data-new/. hermes/data/
@@ -175,7 +186,7 @@ jobs:
         if: always()
         run: |
           failed=""
-          for pair in "seogets:${{ steps.pull_seogets.outcome }}" "gsc:${{ steps.pull_gsc.outcome }}" "ga4:${{ steps.pull_ga4.outcome }}" "bing:${{ steps.pull_bing.outcome }}"; do
+          for pair in "seogets:${{ steps.pull_seogets.outcome }}" "gsc:${{ steps.pull_gsc.outcome }}" "ga4:${{ steps.pull_ga4.outcome }}" "bing:${{ steps.pull_bing.outcome }}" "kg:${{ steps.pull_kg.outcome }}"; do
             case "$pair" in
               *:failure) failed="$failed ${pair%%:*}" ;;
             esac

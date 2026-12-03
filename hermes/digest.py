@@ -14,12 +14,15 @@ commit:
   trends/bing.csv           day,site,crawl_issues
   trends/seogets.csv        day,site,clicks,impressions,ctr,position
   trends/gsc.csv            day,account,site,sitemap_errors,sitemap_warnings
+  trends/kg.csv             day,name,found,mid,rank,score,wikidata_qid,wikipedia
 
 Alert rules (tuned for signal over noise):
   - Bing crawl issues increased on a site
   - SEO Gets 28d clicks dropped >=30% vs previous snapshot (min 10 clicks)
   - GSC sitemap errors appeared on a site that had none
   - A previously-seen site vanished from a service's pull
+  - A Knowledge Graph entity disappeared, changed MID, or lost rank
+    for its own name; a pinned MID stopped resolving
 """
 
 from __future__ import annotations
@@ -100,6 +103,11 @@ def gsc_sitemap_errors(data_dir: Path, day: str) -> dict[str, dict]:
     return out
 
 
+def kg_entities(data_dir: Path, day: str) -> dict[str, dict]:
+    s = load_json(data_dir / "kg" / day / "_summary.json") or {}
+    return {e["name"]: e for e in s.get("entities", []) if e.get("name") and "error" not in e}
+
+
 # -- trends --------------------------------------------------------------
 
 
@@ -127,7 +135,7 @@ def main() -> None:
     args = ap.parse_args()
     data_dir = Path(args.data)
 
-    all_days = sorted(set(sum((days_of(data_dir / s) for s in ("bing", "seogets", "gsc", "ga4")), [])))
+    all_days = sorted(set(sum((days_of(data_dir / s) for s in ("bing", "seogets", "gsc", "ga4", "kg")), [])))
     if not all_days:
         print("digest: no data days found, nothing to do")
         return
@@ -137,6 +145,8 @@ def main() -> None:
     bing_now, bing_prev = bing_issues(data_dir, today), (bing_issues(data_dir, prev) if prev else {})
     sg_now, sg_prev = seogets_perf(data_dir, today), (seogets_perf(data_dir, prev) if prev else {})
     gsc_now, gsc_prev = gsc_sitemap_errors(data_dir, today), (gsc_sitemap_errors(data_dir, prev) if prev else {})
+
+    kg_now, kg_prev = kg_entities(data_dir, today), (kg_entities(data_dir, prev) if prev else {})
 
     alerts: list[str] = []
     notes: list[str] = []
@@ -162,6 +172,28 @@ def main() -> None:
         if m["sitemap_errors"] > 0 and m["sitemap_errors"] > prev_err:
             alerts.append(f"GSC sitemap errors on {site}: {prev_err} -> {m['sitemap_errors']} ({m['account']})")
 
+    # Knowledge Graph: entity lost / MID changed / rank slipped
+    for name, e in sorted(kg_now.items()):
+        if e.get("pinned_mid") and e.get("pinned_mid_resolves") is False:
+            alerts.append(f"Knowledge Graph: pinned MID {e['pinned_mid']} for '{name}' no longer resolves")
+        p = kg_prev.get(name)
+        if not p:
+            continue
+        if p.get("found") and not e.get("found"):
+            alerts.append(f"Knowledge Graph: '{name}' entity no longer found (was {p.get('mid')})")
+        elif e.get("found") and not p.get("found"):
+            notes.append(f"Knowledge Graph: '{name}' now has an entity ({e.get('mid')}) 🎉")
+        elif e.get("found") and p.get("mid") and e.get("mid") != p.get("mid"):
+            alerts.append(f"Knowledge Graph: '{name}' MID changed {p.get('mid')} -> {e.get('mid')}")
+        if p.get("wikidata_qid") and e.get("found") and not e.get("wikidata_qid") and "wiki_error" not in e:
+            alerts.append(f"Wikidata: '{name}' lost its MID link (was {p['wikidata_qid']})")
+        elif e.get("wikidata_qid") and not p.get("wikidata_qid"):
+            notes.append(f"Wikidata: '{name}' now linked to {e['wikidata_qid']}")
+        if p.get("wikipedia_url") and e.get("wikidata_qid") and not e.get("wikipedia_url"):
+            alerts.append(f"Wikipedia: '{name}' article gone (was {p['wikipedia_url']})")
+        elif (e.get("rank") or 0) > (p.get("rank") or 0) and p.get("rank"):
+            notes.append(f"Knowledge Graph: '{name}' rank for own name {p['rank']} -> {e['rank']}")
+
     # Vanished sites
     if prev:
         for label, now_set, prev_set in (
@@ -183,11 +215,14 @@ def main() -> None:
         "seogets_clicks_28d": round(sum(m["clicks"] for m in sg_now.values())),
         "gsc_sites": len(gsc_now),
         "gsc_sitemap_errors": sum(m["sitemap_errors"] for m in gsc_now.values()),
+        "kg_entities": len(kg_now),
+        "kg_entities_found": sum(1 for e in kg_now.values() if e.get("found")),
     }
     prev_totals = {
         "bing_crawl_issues": sum(bing_prev.values()) if prev else None,
         "seogets_clicks_28d": round(sum(m["clicks"] for m in sg_prev.values())) if prev else None,
         "gsc_sitemap_errors": sum(m["sitemap_errors"] for m in gsc_prev.values()) if prev else None,
+        "kg_entities_found": sum(1 for e in kg_prev.values() if e.get("found")) if prev else None,
     }
 
     # Trends
@@ -201,6 +236,11 @@ def main() -> None:
                  ["day", "account", "site", "sitemap_errors", "sitemap_warnings"], today,
                  [[today, m["account"], s, m["sitemap_errors"], m["sitemap_warnings"]]
                   for s, m in sorted(gsc_now.items())])
+    upsert_trend(data_dir / "trends" / "kg.csv",
+                 ["day", "name", "found", "mid", "rank", "score", "wikidata_qid", "wikipedia"], today,
+                 [[today, n, int(bool(e.get("found"))), e.get("mid") or "", e.get("rank") or "", e.get("score") or "",
+                   e.get("wikidata_qid") or "", int(bool(e.get("wikipedia_url")))]
+                  for n, e in sorted(kg_now.items())])
 
     # Markdown
     lines = [f"# Hermes digest — {today}", ""]
@@ -217,10 +257,11 @@ def main() -> None:
         ("bing_crawl_issues", "Bing crawl issues"),
         ("seogets_clicks_28d", "SEO Gets clicks (28d, all sites)"),
         ("gsc_sitemap_errors", "GSC sitemap errors"),
+        ("kg_entities_found", "Knowledge Graph entities found"),
     ):
         p = prev_totals.get(key)
         lines.append(f"| {label} | {p if p is not None else '—'} | {totals[key]} |")
-    lines += ["", f"Sites covered: Bing {totals['bing_sites']}, SEO Gets {totals['seogets_sites']}, GSC {totals['gsc_sites']}.", ""]
+    lines += ["", f"Sites covered: Bing {totals['bing_sites']}, SEO Gets {totals['seogets_sites']}, GSC {totals['gsc_sites']}, KG entities {totals['kg_entities']}.", ""]
 
     digest_dir = data_dir / "digest"
     digest_dir.mkdir(parents=True, exist_ok=True)

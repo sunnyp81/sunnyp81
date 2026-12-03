@@ -1,12 +1,13 @@
 # Deploy runbook — remote MCPs on Fly.io
 
-Three servers, one repo. Each deploys as its own Fly app.
+Four servers, one repo. Each deploys as its own Fly app.
 
 | Server | Fly app          | URL after deploy                       |
 | ------ | ---------------- | -------------------------------------- |
 | GSC    | `sunny-gsc-mcp`  | `https://sunny-gsc-mcp.fly.dev/mcp`    |
 | GA4    | `sunny-ga4-mcp`  | `https://sunny-ga4-mcp.fly.dev/mcp`    |
 | Bing   | `sunny-bing-mcp` | `https://sunny-bing-mcp.fly.dev/mcp`   |
+| KG     | `sunny-kg-mcp`   | `https://sunny-kg-mcp.fly.dev/mcp`     |
 
 Prereqs on your Windows laptop:
 
@@ -84,6 +85,37 @@ fly secrets set `
 fly deploy
 ```
 
+## 5b. Deploy Knowledge Graph + Wikipedia (API key, no OAuth)
+
+Get a key: in the same GCP project, enable **Knowledge Graph Search API**
+(https://console.cloud.google.com/apis/library/kgsearch.googleapis.com),
+then **Credentials → Create credentials → API key**. Restrict the key to
+the Knowledge Graph Search API. Free quota is 100,000 calls/day.
+Wikipedia and Wikidata need no key.
+
+```powershell
+cd G:\...\mcp-remote\servers\kg
+fly launch --no-deploy --copy-config --name sunny-kg-mcp --region lhr
+fly secrets set `
+  MCP_API_KEY=$env:MCP_API_KEY `
+  KG_API_KEY=<your API key>
+fly deploy
+curl.exe https://sunny-kg-mcp.fly.dev/health   # key_set should be true
+```
+
+Tools:
+
+| Tool | What |
+| ---- | ---- |
+| `search_entities` | KG search by name, optional schema.org type filter |
+| `lookup_entities` | KG entities by MID (`/m/…`, `/g/…`) |
+| `check_entity` | Does my brand have an entity? Which MID, rank for its own name, same-name competitors |
+| `compare_entities` | Top KG hit per name, side by side |
+| `wikipedia_search` | Full-text Wikipedia search, any language |
+| `wikipedia_extract` | Article as clean text: intro, sections, outline, categories, Wikidata QID |
+| `wikidata_entity` | Wikidata facts: official site, founders, HQ, social IDs, KG MIDs (your `sameAs` list) |
+| `entity_profile` | MID or name → KG + Wikidata + Wikipedia in one call, plus a `gaps` to-do list |
+
 ## 6. Wire up Claude Code
 
 Merge `claude-mcp-config.example.json` into `.claude/mcp/claude-mcp-config.json`
@@ -99,7 +131,7 @@ Anywhere Claude Code runs:
 /mcp
 ```
 
-You should see `gsc`, `ga4`, `bing` all connected. Then:
+You should see `gsc`, `ga4`, `bing`, `kg` all connected. Then:
 
 ```
 Ask GSC to list all sites and their sitemap errors.
@@ -112,6 +144,7 @@ $env:MCP_API_KEY = -join ((1..48) | % { [char](Get-Random -min 33 -max 126) })
 fly secrets set -a sunny-gsc-mcp  MCP_API_KEY=$env:MCP_API_KEY
 fly secrets set -a sunny-ga4-mcp  MCP_API_KEY=$env:MCP_API_KEY
 fly secrets set -a sunny-bing-mcp MCP_API_KEY=$env:MCP_API_KEY
+fly secrets set -a sunny-kg-mcp   MCP_API_KEY=$env:MCP_API_KEY
 # Update claude-mcp-config.json on every device.
 ```
 

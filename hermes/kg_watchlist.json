@@ -1,0 +1,6 @@
+{
+  "_comment": "Entities the kg puller checks daily against Google's Knowledge Graph. name = how people search it; domain = your site (strongest match signal); types = optional schema.org filter; mid = pin once known (/m/... or /g/...) so the digest alerts if it vanishes or changes.",
+  "entities": [
+    {"name": "Best Vibration Plates", "domain": "bestvibrationplates.co.uk", "types": ["Organization"]}
+  ]
+}

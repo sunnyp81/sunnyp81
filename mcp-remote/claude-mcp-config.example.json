@@ -28,6 +28,14 @@
         "Authorization": "Bearer REPLACE_WITH_MCP_API_KEY"
       },
       "description": "Bing Webmaster Tools (remote HTTP MCP on Fly)"
+    },
+    "kg": {
+      "type": "http",
+      "url": "https://sunny-kg-mcp.fly.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_MCP_API_KEY"
+      },
+      "description": "Google Knowledge Graph + Wikipedia/Wikidata extraction (remote HTTP MCP on Fly)"
     }
   }
 }

@@ -1,6 +1,6 @@
 # mcp-remote
 
-Remote HTTP MCP servers for the SEO stack — GSC, GA4, Bing Webmaster — so
+Remote HTTP MCP servers for the SEO stack — GSC, GA4, Bing Webmaster, Google Knowledge Graph + Wikipedia — so
 Claude Code can hit them from **anywhere**: desktop, web, mobile, GitHub
 Actions. No more stdio-bound-to-Windows.
 
@@ -18,6 +18,7 @@ servers/
   bing/    Bing Webmaster Tools (API key)
   gsc/     Google Search Console (OAuth refresh token)
   ga4/     Google Analytics 4    (OAuth refresh token)
+  kg/      Google Knowledge Graph Search (API key) + Wikipedia/Wikidata (no auth)
 scripts/
   seed_oauth.py    one-shot browser OAuth flow, prints refresh token
 DEPLOY.md          runbook — flyctl commands, secrets, verify steps
@@ -45,8 +46,8 @@ Two layers:
 
 - **Client → this server:** bearer token in `Authorization` header,
   checked with constant-time compare against `MCP_API_KEY` env var.
-- **This server → Google/Bing:** OAuth refresh token (Google) or API key
-  (Bing), both stored as Fly secrets.
+- **This server → Google/Bing:** OAuth refresh token (GSC/GA4) or API key
+  (Bing, Knowledge Graph). Wikipedia/Wikidata need none, both stored as Fly secrets.
 
 ## Adding tools
 
