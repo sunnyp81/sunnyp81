@@ -1,0 +1,19 @@
+{
+  "tool": "get_site_performance",
+  "site": "sc-domain:hummingbird.agency",
+  "args": {
+    "start_date": "2026-11-07",
+    "end_date": "2026-12-05"
+  },
+  "data": {
+    "currency": "GBP",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t182\t59160\t0.31\t34.31\t3114\t3353\t806\t24.04\t73\t0.00",
+    "end_date": "2026-12-05",
+    "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. Answer with the prioritized content groups and topic clusters first, then the rest of the data.",
+    "priority_content_groups": "contentGroup\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nHomepage\t88\t8989\t0.98\t32.00\t963\t1030\t297\t28.83\t24\t0.00\nAgency Info & Lead Gen\t14\t1046\t1.34\t25.43\t157\t163\t76\t46.63\t7\t0.00\nServices & Capabilities\t5\t5954\t0.08\t37.01\t50\t50\t13\t26.00\t0\t0.00\nTravel Services\t0\t2931\t0.00\t51.92\t51\t51\t34\t66.67\t0\t0.00\nCase Studies\t0\t184\t0.00\t17.75\t170\t173\t23\t13.29\t0\t0.00",
+    "priority_topic_clusters": "topicCluster\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nAbout Hummingbird Agency\t52\t1038\t5.01\t23.94\t0\t0\t0\t0.00\t0\t0.00\nDigital Marketing for Travel Brands\t0\t1578\t0.00\t58.40\t0\t0\t0\t0.00\t0\t0.00\nPaid Advertising for Travel and Events\t0\t773\t0.00\t33.97\t0\t0\t0\t0.00\t0\t0.00\nCase Studies and Client Results\t0\t966\t0.00\t37.22\t0\t0\t0\t0.00\t0\t0.00\nLuxury Brand Digital Marketing\t0\t219\t0.00\t52.83\t0\t0\t0\t0.00\t0\t0.00",
+    "property": "sc-domain:hummingbird.agency",
+    "sources": "search=gsc, web=ga4",
+    "start_date": "2026-11-07"
+  }
+}

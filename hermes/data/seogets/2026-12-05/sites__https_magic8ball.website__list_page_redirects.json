@@ -1,0 +1,11 @@
+{
+  "tool": "list_page_redirects",
+  "site": "https://magic8ball.website/",
+  "args": {},
+  "data": {
+    "count": 0,
+    "limit": 1000,
+    "property": "https://magic8ball.website/",
+    "redirects": []
+  }
+}

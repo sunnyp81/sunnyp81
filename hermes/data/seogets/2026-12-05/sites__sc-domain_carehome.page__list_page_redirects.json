@@ -1,0 +1,11 @@
+{
+  "tool": "list_page_redirects",
+  "site": "sc-domain:carehome.page",
+  "args": {},
+  "data": {
+    "count": 0,
+    "limit": 1000,
+    "property": "sc-domain:carehome.page",
+    "redirects": []
+  }
+}
