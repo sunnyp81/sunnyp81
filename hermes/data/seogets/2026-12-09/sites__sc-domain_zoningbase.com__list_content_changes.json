@@ -1,0 +1,28 @@
+{
+  "tool": "list_content_changes",
+  "site": "sc-domain:zoningbase.com",
+  "args": {
+    "start_date": "2026-11-11",
+    "end_date": "2026-12-09"
+  },
+  "data": {
+    "days": [
+      {
+        "date": "2026-11-30",
+        "items": [
+          {
+            "description": "Zone + city templates: city+code H1, opening answer, official source links (18 cities), city comparison table, CollectionPage schema. Meta rewritten on 20 N/A zone pages only. Sitemap lastmod removed. Commits 625ea29..5fb3a15.",
+            "id": "9F2IYUMBAzjb6DibBTrcQTPSlxjeha",
+            "target": "All pages",
+            "title": "Growth review: answers, sources, tables",
+            "type": "annotation"
+          }
+        ]
+      }
+    ],
+    "end_date": "2026-12-09",
+    "note": "Automatic content change tracking is only available for super sites; sc-domain:zoningbase.com is not a super site, so only annotations and Google updates are returned.",
+    "property": "sc-domain:zoningbase.com",
+    "start_date": "2026-11-11"
+  }
+}
