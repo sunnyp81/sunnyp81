@@ -1,0 +1,11 @@
+{
+  "tool": "list_page_redirects",
+  "site": "http://www.laundryhome.co.uk/",
+  "args": {},
+  "data": {
+    "count": 0,
+    "limit": 1000,
+    "property": "http://www.laundryhome.co.uk/",
+    "redirects": []
+  }
+}
