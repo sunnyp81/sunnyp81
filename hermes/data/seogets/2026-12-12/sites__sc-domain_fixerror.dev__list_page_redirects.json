@@ -1,0 +1,11 @@
+{
+  "tool": "list_page_redirects",
+  "site": "sc-domain:fixerror.dev",
+  "args": {},
+  "data": {
+    "count": 0,
+    "limit": 1000,
+    "property": "sc-domain:fixerror.dev",
+    "redirects": []
+  }
+}

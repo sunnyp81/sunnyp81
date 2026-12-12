@@ -1,0 +1,11 @@
+{
+  "tool": "list_page_redirects",
+  "site": "sc-domain:drugnote.com",
+  "args": {},
+  "data": {
+    "count": 0,
+    "limit": 1000,
+    "property": "sc-domain:drugnote.com",
+    "redirects": []
+  }
+}
