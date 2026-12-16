@@ -7,7 +7,7 @@
   },
   "data": {
     "currency": "GBP",
-    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t3079\t193487\t1.59\t13.10\t4713\t5681\t3390\t59.67\t15\t0.00",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t3123\t196277\t1.59\t13.07\t4784\t5795\t3447\t59.48\t15\t0.00",
     "end_date": "2026-12-16",
     "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined.",
     "property": "sc-domain:chargefinder.uk",

@@ -7,7 +7,7 @@
   },
   "data": {
     "currency": "GBP",
-    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t507\t15097\t3.36\t13.48\t4189\t4859\t986\t20.29\t64\t2963.84",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t522\t15384\t3.39\t13.40\t4204\t4900\t1010\t20.61\t67\t2963.84",
     "end_date": "2026-12-16",
     "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. The property is not fully set up in SEO Gets (missing: brand_summary, branded_keywords, content_groups, topic_clusters) and can't be set up from here because the team doesn't have the 5 SEO Gets AI credits each site being set up needs. Answer with the data as it is, and mention that running the One Click Setup in SEO Gets would give better answers.",
     "property": "sc-domain:powell-europe.com",

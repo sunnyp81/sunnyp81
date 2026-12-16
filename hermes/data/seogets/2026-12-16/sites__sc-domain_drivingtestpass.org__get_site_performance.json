@@ -7,7 +7,7 @@
   },
   "data": {
     "currency": "GBP",
-    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t126\t9884\t1.27\t12.77\t384\t418\t101\t24.16\t0\t0.00",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t127\t10007\t1.27\t12.76\t388\t422\t105\t24.88\t0\t0.00",
     "end_date": "2026-12-16",
     "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. The property is not fully set up in SEO Gets (missing: brand_summary, branded_keywords, content_groups, topic_clusters) and can't be set up from here because the team doesn't have the 5 SEO Gets AI credits each site being set up needs. Answer with the data as it is, and mention that running the One Click Setup in SEO Gets would give better answers.",
     "property": "sc-domain:drivingtestpass.org",

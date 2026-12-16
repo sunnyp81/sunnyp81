@@ -7,7 +7,7 @@
   },
   "data": {
     "currency": "USD",
-    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t62\t16474\t0.38\t25.80\t1169\t1220\t243\t19.92\t0\t0.00",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t64\t16749\t0.38\t25.72\t1205\t1258\t249\t19.79\t0\t0.00",
     "end_date": "2026-12-16",
     "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. The property is not fully set up in SEO Gets (missing: brand_summary, branded_keywords, content_groups, topic_clusters) and can't be set up from here because the team doesn't have the 5 SEO Gets AI credits each site being set up needs. Answer with the data as it is, and mention that running the One Click Setup in SEO Gets would give better answers.",
     "property": "sc-domain:towrating.org",
