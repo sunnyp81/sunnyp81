@@ -1,0 +1,19 @@
+{
+  "tool": "get_site_performance",
+  "site": "sc-domain:hummingbird.agency",
+  "args": {
+    "start_date": "2026-11-18",
+    "end_date": "2026-12-16"
+  },
+  "data": {
+    "currency": "GBP",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t154\t51215\t0.30\t42.33\t3683\t3992\t1073\t26.88\t117\t0.00",
+    "end_date": "2026-12-16",
+    "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. Answer with the prioritized content groups and topic clusters first, then the rest of the data.",
+    "priority_content_groups": "contentGroup\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nHomepage\t86\t9507\t0.90\t43.79\t1004\t1079\t312\t28.92\t10\t0.00\nAgency Info & Lead Gen\t14\t940\t1.49\t31.10\t219\t225\t104\t46.22\t4\t0.00\nServices & Capabilities\t5\t5744\t0.09\t43.64\t80\t80\t27\t33.75\t0\t0.00\nTravel Services\t1\t3040\t0.03\t58.51\t81\t81\t64\t79.01\t0\t0.00\nCase Studies\t0\t160\t0.00\t20.73\t258\t271\t41\t15.13\t0\t0.00",
+    "priority_topic_clusters": "topicCluster\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nAbout Hummingbird Agency\t51\t1029\t4.96\t32.65\t0\t0\t0\t0.00\t0\t0.00\nDigital Marketing for Travel Brands\t0\t1746\t0.00\t63.53\t0\t0\t0\t0.00\t0\t0.00\nPaid Advertising for Travel and Events\t0\t457\t0.00\t50.49\t0\t0\t0\t0.00\t0\t0.00\nCase Studies and Client Results\t0\t433\t0.00\t39.18\t0\t0\t0\t0.00\t0\t0.00\nLuxury Brand Digital Marketing\t0\t110\t0.00\t43.18\t0\t0\t0\t0.00\t0\t0.00",
+    "property": "sc-domain:hummingbird.agency",
+    "sources": "search=gsc, web=ga4",
+    "start_date": "2026-11-18"
+  }
+}
