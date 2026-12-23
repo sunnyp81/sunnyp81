@@ -1,0 +1,19 @@
+{
+  "tool": "get_site_performance",
+  "site": "sc-domain:visible-ads.com",
+  "args": {
+    "start_date": "2026-11-25",
+    "end_date": "2026-12-23"
+  },
+  "data": {
+    "currency": "GBP",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t95\t38898\t0.24\t22.70\t850\t915\t271\t29.62\t8\t0.00",
+    "end_date": "2026-12-23",
+    "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. Answer with the prioritized content groups and topic clusters first, then the rest of the data.",
+    "priority_content_groups": "contentGroup\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nHomepage\t27\t1019\t2.65\t6.83\t498\t524\t215\t41.03\t7\t0.00\nGoogle Ads Services\t0\t489\t0.00\t25.85\t10\t10\t0\t0.00\t0\t0.00\nBlueprint & Audit\t0\t1252\t0.00\t29.29\t14\t14\t0\t0.00\t0\t0.00\nCase Studies\t0\t99\t0.00\t24.94\t20\t20\t1\t5.00\t0\t0.00\nPPC & Agency Services\t0\t1556\t0.00\t32.37\t13\t19\t2\t10.53\t0\t0.00",
+    "priority_topic_clusters": "topicCluster\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nThe Visible Ads Blueprint Methodology\t17\t405\t4.20\t23.42\t0\t0\t0\t0.00\t0\t0.00\nMulti-Channel Paid Advertising Strategy\t0\t3\t0.00\t39.33\t0\t0\t0\t0.00\t0\t0.00\neCommerce Paid Advertising Case Studies\t0\t44\t0.00\t12.43\t0\t0\t0\t0.00\t0\t0.00\neCommerce Conversion Rate Optimisation\t0\t1\t0.00\t9.00\t0\t0\t0\t0.00\t0\t0.00",
+    "property": "sc-domain:visible-ads.com",
+    "sources": "search=gsc, web=ga4",
+    "start_date": "2026-11-25"
+  }
+}
