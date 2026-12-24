@@ -1,0 +1,19 @@
+{
+  "tool": "get_site_performance",
+  "site": "sc-domain:hummingbird.agency",
+  "args": {
+    "start_date": "2026-11-26",
+    "end_date": "2026-12-24"
+  },
+  "data": {
+    "currency": "GBP",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t142\t48092\t0.30\t44.96\t4031\t4358\t1166\t26.76\t141\t0.00",
+    "end_date": "2026-12-24",
+    "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. Answer with the prioritized content groups and topic clusters first, then the rest of the data.",
+    "priority_content_groups": "contentGroup\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nHomepage\t96\t9329\t1.03\t49.80\t1020\t1099\t316\t28.75\t4\t0.00\nAgency Info & Lead Gen\t9\t962\t0.94\t28.67\t250\t259\t112\t43.24\t1\t0.00\nServices & Capabilities\t3\t4762\t0.06\t44.43\t104\t104\t39\t37.50\t0\t0.00\nTravel Services\t1\t3068\t0.03\t58.93\t97\t97\t77\t79.38\t0\t0.00\nCase Studies\t0\t164\t0.00\t20.05\t271\t286\t40\t13.99\t0\t0.00",
+    "priority_topic_clusters": "topicCluster\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nAbout Hummingbird Agency\t50\t993\t5.04\t35.22\t0\t0\t0\t0.00\t0\t0.00\nDigital Marketing for Travel Brands\t0\t1771\t0.00\t64.25\t0\t0\t0\t0.00\t0\t0.00\nPaid Advertising for Travel and Events\t0\t470\t0.00\t52.76\t0\t0\t0\t0.00\t0\t0.00\nCase Studies and Client Results\t0\t434\t0.00\t55.94\t0\t0\t0\t0.00\t0\t0.00\nLuxury Brand Digital Marketing\t0\t70\t0.00\t46.41\t0\t0\t0\t0.00\t0\t0.00",
+    "property": "sc-domain:hummingbird.agency",
+    "sources": "search=gsc, web=ga4",
+    "start_date": "2026-11-26"
+  }
+}
