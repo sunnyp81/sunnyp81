@@ -1,0 +1,9 @@
+{
+  "tool": "get_indexing_overview",
+  "site": "https://www.constructiontrainingproviders.co.uk/",
+  "args": {},
+  "data": {
+    "note": "Indexing data is only available for super sites. https://www.constructiontrainingproviders.co.uk/ is not a super site",
+    "property": "https://www.constructiontrainingproviders.co.uk/"
+  }
+}
