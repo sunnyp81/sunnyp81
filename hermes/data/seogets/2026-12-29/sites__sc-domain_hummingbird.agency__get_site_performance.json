@@ -1,0 +1,19 @@
+{
+  "tool": "get_site_performance",
+  "site": "sc-domain:hummingbird.agency",
+  "args": {
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-29"
+  },
+  "data": {
+    "currency": "GBP",
+    "data": "clicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\n\t127\t45030\t0.28\t45.73\t3548\t3785\t982\t25.94\t138\t0.00",
+    "end_date": "2026-12-29",
+    "note": "Use only the data included in the response for your analysis. Provide exact values as given, without estimation. Do not draw conclusions about causes unless they are directly supported by the data. If the data is insufficient to answer a question, explicitly indicate that the answer cannot be determined. Answer with the prioritized content groups and topic clusters first, then the rest of the data.",
+    "priority_content_groups": "contentGroup\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nHomepage\t85\t9275\t0.92\t50.01\t1034\t1105\t296\t26.79\t3\t0.00\nAgency Info & Lead Gen\t9\t912\t0.99\t28.56\t243\t251\t113\t45.02\t1\t0.00\nServices & Capabilities\t3\t4094\t0.07\t47.85\t103\t103\t38\t36.89\t0\t0.00\nTravel Services\t1\t2850\t0.04\t57.87\t100\t100\t71\t71.00\t0\t0.00\nCase Studies\t0\t133\t0.00\t19.83\t290\t306\t39\t12.75\t0\t0.00",
+    "priority_topic_clusters": "topicCluster\tclicks\timpressions\tctr\tposition\tactiveUsers\tsessions\tengagedSessions\tengagementRate\tkeyEvents\trevenue\nAbout Hummingbird Agency\t41\t929\t4.41\t35.86\t0\t0\t0\t0.00\t0\t0.00\nDigital Marketing for Travel Brands\t0\t1716\t0.00\t64.68\t0\t0\t0\t0.00\t0\t0.00\nPaid Advertising for Travel and Events\t0\t466\t0.00\t54.43\t0\t0\t0\t0.00\t0\t0.00\nCase Studies and Client Results\t0\t476\t0.00\t58.78\t0\t0\t0\t0.00\t0\t0.00\nLuxury Brand Digital Marketing\t0\t63\t0.00\t46.32\t0\t0\t0\t0.00\t0\t0.00",
+    "property": "sc-domain:hummingbird.agency",
+    "sources": "search=gsc, web=ga4",
+    "start_date": "2026-12-01"
+  }
+}
