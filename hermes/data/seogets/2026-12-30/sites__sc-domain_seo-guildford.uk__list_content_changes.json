@@ -1,0 +1,38 @@
+{
+  "tool": "list_content_changes",
+  "site": "sc-domain:seo-guildford.uk",
+  "args": {
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-30"
+  },
+  "data": {
+    "days": [
+      {
+        "date": "2026-12-16",
+        "items": [
+          {
+            "description": "Preannounced",
+            "href": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+            "title": "January 2027 Core Update",
+            "type": "google_update"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "items": [
+          {
+            "description": "The rollout was complete as of December 9, 2026.",
+            "href": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
+            "title": "December 2026 Spam Update",
+            "type": "google_update"
+          }
+        ]
+      }
+    ],
+    "end_date": "2026-12-30",
+    "note": "Automatic content change tracking is only available for super sites; sc-domain:seo-guildford.uk is not a super site, so only annotations and Google updates are returned.",
+    "property": "sc-domain:seo-guildford.uk",
+    "start_date": "2026-12-02"
+  }
+}
